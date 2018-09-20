@@ -33,7 +33,24 @@ rostopic list
 ```
 rosservice list
 ```
-for more detailed
 
-
-
+# Catkin tools and Git
+first create a catkin workspace
+```
+ cd ~
+ mkdir catkin_ws
+ mkdir catkin_ws/src
+```
+initilize your workspace
+```
+cd ~/catkin_ws
+catkin init 
+```
+clone our git repository
+```
+git clone git@github.com:Sadetra/robotic_tutorial.git
+```
+Then build it 
+```
+catkin build robotic_tutorial
+```
