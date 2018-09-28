@@ -66,20 +66,24 @@ rosservice list
 ### rossrv
 
 # Catkin tools and Git
-If you haven't installed "catkin tools" and "git" yet. Please go to [catkin](https://github.com/Sadetra/robotic_tutorial/wiki/1--Installization#catkin)
-first create a catkin workspace
+If you haven't installed "catkin tools" and "git" yet. Please go to [catkin](https://github.com/Sadetra/robotic_tutorial/wiki/1--Installization#catkin) and [git](https://github.com/Sadetra/robotic_tutorial/wiki/1--Installization#git) installation pages.  
+
+
+After you install catkin and git. First create a catkin workspace.
 ```
  cd ~
  mkdir catkin_ws
  mkdir catkin_ws/src
 ```
-initilize your workspace
+Second, initialize your workspace. **It is very important that you initialize your workspace when you are in side of the your "catkin_ws". If you initialize when you are not in your "catkin_ws" this will cause a major problem later.**
 ```
 cd ~/catkin_ws
 catkin init 
 ```
-clone our git repository
+
+Clone our git repository into your "src" directory
 ```
+cd ~/catkin_ws/src
 git clone https://github.com/Sadetra/robotic_tutorial.git
 ```
 Then build it 
