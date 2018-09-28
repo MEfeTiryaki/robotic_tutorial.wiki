@@ -66,6 +66,7 @@ rosservice list
 ### rossrv
 
 # Catkin tools and Git
+If you haven't installed "catkin tools" and "git" yet. Please go to [catkin](https://github.com/Sadetra/robotic_tutorial/wiki/1--Installization#catkin)
 first create a catkin workspace
 ```
  cd ~
