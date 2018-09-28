@@ -79,7 +79,7 @@ catkin init
 ```
 clone our git repository
 ```
-git clone git@github.com:Sadetra/robotic_tutorial.git
+git clone https://github.com/Sadetra/robotic_tutorial.git
 ```
 Then build it 
 ```
