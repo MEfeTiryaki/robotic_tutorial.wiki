@@ -14,7 +14,7 @@ rosrun turtlesim turtle_teleop_key
 ```
 Once you click on the terminal with "turtle_teleop_key", you should be able to move the turtle using arrow keys.
 
-## ROS node
+### rosnode
 Launch another terminal and check the existing nodes using
 ```
 rosnode list
@@ -25,7 +25,7 @@ rosnode info {node_name}
 ```
 above command displays the topics(msgs) published by this node, the topics subscribed by this node, the services owned by this node and this node's connection with other nodes. This command is very helpful to check if your node is publishing/subscribing a certain topic.
 
-## Rqt graph
+### Rqt graph
 Finally you can also use rqt UI to see these information
 ```
 rosrun rqt_graph rqt_graph 
