@@ -12,6 +12,9 @@ rosrun  turtlesim turtlesim_node
 ```
 rosrun turtlesim turtle_teleop_key
 ```
+Once you click on the terminal with "turtle_teleop_key", you should be able to move the turtle using arrow keys.
+
+## ROS node
 Launch another terminal and check the existing nodes using
 ```
 rosnode list
@@ -22,19 +25,45 @@ rosnode info {node_name}
 ```
 above command displays the topics(msgs) published by this node, the topics subscribed by this node, the services owned by this node and this node's connection with other nodes. This command is very helpful to check if your node is publishing/subscribing a certain topic.
 
+## Rqt graph
 Finally you can also use rqt UI to see these information
 ```
 rosrun rqt_graph rqt_graph 
 ``` 
 
-# ROS Msg/Srv
-First, let's check the existing topics and services
+## ROS topic/service
+### rostopic
+Let's check the topics and services currently in use. Launch another terminal while "roscore" and "turtlesim" still running in other terminals, and type 
 ```
 rostopic list
 ```
+This command will show you the topics registered to your ROS master by any currently running publisher or subscriber node. You can check which node publishes or which node is subscribes any of topics by using
+```
+rostopic info {topic_name}
+```
+Beside publishers and subscribers, this command also shows you the type of the topic(msg). If you want to further investigate the published topic, you can use 
+```
+rostopic hz {topic_name}
+```  
+to check the publication frequency of the topic, and you can use
+```
+rostopic echo {topic_name}
+```
+to screen the published topic real time in your terminal. The "echo" option is especially useful when it comes to debugging you code.
+Finally you can also publish any topic through terminal with
+```
+rostopic pub {topic_name} {msg_type} {msg_content}
+```
+You don't need to know msg_type and msg_content by heart to use this command. After you type in topic_name, if you press "tab" key two times, the {msg_type} and {msg_content} will automatically appear in your terminal. Then you can change the {msg_content} as you wish. You can try to publish "/turtle1/cmd_vel" and observer how the "turtlesim" react your msg.
+
+### rosservice
 ```
 rosservice list
 ```
+
+### rosmsg
+
+### rossrv
 
 # Catkin tools and Git
 first create a catkin workspace
