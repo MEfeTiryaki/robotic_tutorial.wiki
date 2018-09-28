@@ -90,3 +90,31 @@ Then build it
 ```
 catkin build robotic_tutorial
 ```
+# Writing your own node
+## Publisher/Subscriber
+
+
+## Service/Client
+
+## rosparam 
+
+# Building a catkin package
+
+## CMakelist
+
+## Package
+
+## setup.py
+
+## roscd
+
+## rosrun 
+
+## roslaunch
+### arg
+### rosparam
+### if/unless
+### remap
+### namespace
+
+
