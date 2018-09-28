@@ -20,7 +20,9 @@ for detailed overview of the node
 ```
 rosnode info {node_name}
 ```
-finally you can also use rqt UI to see these information
+above command displays the topics(msgs) published by this node, the topics subscribed by this node, the services owned by this node and this node's connection with other nodes. This command is very helpful to check if your node is publishing/subscribing a certain topic.
+
+Finally you can also use rqt UI to see these information
 ```
 rosrun rqt_graph rqt_graph 
 ``` 
