@@ -55,3 +55,6 @@ sudo apt-get install git
 ```
 
 # OpenCV2
+
+# Terminator (optional)
+# Atom (optional)
