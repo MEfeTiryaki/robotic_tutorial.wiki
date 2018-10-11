@@ -55,6 +55,49 @@ sudo apt-get install git
 ```
 
 # OpenCV2
+Update your system and install required packages
+```
+sudo apt-get update 
+sudo apt-get upgrade
+sudo apt-get install build-essential cmake pkg-config
+sudo apt-get install libjpeg-dev libtiff5-dev libjasper-dev libpng12-dev
+sudo apt-get install libavcodec-dev libavformat-dev libswscale-dev libv4l-dev
+sudo apt-get install libxvidcore-dev libx264-dev
+sudo apt-get install libgtk2.0-dev libgtk-3-dev
+sudo apt-get install libatlas-base-dev gfortran
+sudo apt-get install python2.7-dev python3-dev
+```
 
+Download OpenCV source file to your home directory and then unzip
+```
+cd ~
+wget -O opencv.zip https://github.com/Itseez/opencv/archive/3.3.0.zip
+unzip opencv.zip
+```
+and also download opencv_contrib
+```
+wget -O opencv_contrib.zip https://github.com/Itseez/opencv_contrib/archive/3.3.0.zip
+unzip opencv_contrib.zip
+```
+
+Then go into the unzipped opencv folder and build using following
+```
+cd ~/opencv-3.3.0/
+mkdir build
+cd build
+cmake -D CMAKE_BUILD_TYPE=RELEASE \
+    -D CMAKE_INSTALL_PREFIX=/usr/local \
+    -D INSTALL_PYTHON_EXAMPLES=ON \
+    -D OPENCV_EXTRA_MODULES_PATH=~/opencv_contrib-3.3.0/modules \
+    -D BUILD_EXAMPLES=ON ..
+make -j4
+sudo make install
+```
+Now launch a terminal. Run "python" and type 
+```
+import cv2
+cv2.__version__
+```
+if you get no error and you see '3.3.1-dev' as output, you are done.
 # Terminator (optional)
 # Atom (optional)
