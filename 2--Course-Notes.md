@@ -92,7 +92,79 @@ catkin build robotic_tutorial
 ```
 # Writing your own node
 ## Publisher/Subscriber
+Following code is a simple publisher node example (re).
+```
+#!/usr/bin/env python
+import rospy
+from std_msgs.msg import String
+from std_msgs.msg import Float64
+from std_msgs.msg import Float64MultiArray
 
+def send():
+    rospy.init_node('sender',anonymous=True)
+    publisher = rospy.Publisher('message',String,queue_size=10)
+    #publisher = rospy.Publisher('message',Float64,queue_size=10)
+    rate = rospy.Rate(10)
+    while not rospy.is_shutdown():
+        publisher.publish("[sender] : time is " + str(rospy.get_time()))
+        #publisher.publish(rospy.get_time())
+        rate.sleep()
+
+if __name__ == '__main__':
+    try:
+        send()
+    except rospy.ROSInterruptException:
+        pass
+```
+In this code, we only have a send method which publishes current time in string format at every 0.1 sec. Let's break the code in pieces and study the line by line. 
+
+1. When we run this code python will first import "rospy"(ros interface for python) and some msg types included in "std_msg".
+2. Then it will run the if statement at the bottom of the code, in which we have a try/except block. We need this block to catch errors which might cause during the communication(you don't really need it)
+3. In side of the try/except block, we call our send method. We first initialize our node using 
+```
+rospy.init_node('sender',anonymous=True)
+``` 
+after running this line, you should see your node "senderXXXXX" in terminal, when you type "rosnode list". The numbers at the end are because of "anonymous" flag. If you make it "False", then numbers disappear.
+4. Afterward, we initialize our "publisher" object with message name "message" and msg type "String" and queue_size 10 (if you don't send thousands of message per second, keep the queue_size small)
+```
+publisher = rospy.Publisher('message',String,queue_size=10)
+```
+5. Initialize the rate object which will be responsible for loop timing of you node. In this example, we choose the rate as 10Hz (10 loop per sec). Note that since python is not really a multi thread programming language if you increase the rate too much, rate will fail to reach the loop periods in real time applications (if real time performance is important for you, go for c++ and roscpp).  
+```
+rate = rospy.Rate(10)
+```
+6. In the while loop, we get the time from rospy using
+```
+rospy.get_time())
+```
+then we publish it with 
+```
+publisher.publish("[sender] : time is " + str(rospy.get_time()))
+```
+in "String" format. Later, we complete the loop using rate object
+```
+rate.sleep()
+``` 
+
+Following code is a simple subscriber node example (receiver.py).
+```
+#!/usr/bin/env python
+import rospy
+from std_msgs.msg import String
+from std_msgs.msg import Float64
+
+def callback(data):
+    rospy.loginfo(data.data)
+
+def receiver():
+    rospy.init_node('receiver', anonymous=True)
+    rospy.Subscriber("message", String, callback)
+    #rospy.Subscriber("message", Float64, callback)
+    rospy.spin()
+
+if __name__ == '__main__':
+    receiver()
+```
 
 ## Service/Client
 
