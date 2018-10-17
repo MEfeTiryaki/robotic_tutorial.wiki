@@ -8,6 +8,7 @@ To run the simulation "git clone" the latest version of the repository or pull t
 # save your previous work in a new branch
 git checkout -b my_code
 git add -A 
+# if you are commiting something first time, it will ask your email and github name. Read instructions in the terminal carefully
 git commit -m "code backup"
 # go back to master branch
 git checkout master
@@ -17,11 +18,22 @@ git reset --hard
 git pull origin master
 ```
 
-Later build the "gopigo_sim" using catkin build and source devel/setup.bash. Finally, you should be able to run the Gazebo simulation using
+Then set the catkin build config for c++14
+```
+catkin config -DCMAKE_BUILD_TYPE=Release -G"Eclipse CDT4 - Unix Makefiles" -DCMAKE_CXX_COMPILER_ARG1=-std=c++11
+```
+And build
+```
+catkin build gopigo_sim 
+source devel/setup.bash
+```
+Finally, you should be able to run the Gazebo simulation using
 
 ```
 roslaunch gopigo_sim sim.launch
 ```
+If you are running gazebo first time it will take some minutes the Gazebo to download models from the internet. 
+
 Have Fun!!!
 
 
