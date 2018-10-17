@@ -5,6 +5,7 @@
 To run the simulation "git clone" the latest version of the repository or pull the latest updates in master branch using following 
 
 ```bash
+cd ~/catkin_ws/src/robotic_tutorial
 # save your previous work in a new branch
 git checkout -b my_code
 git add -A 
@@ -20,10 +21,12 @@ git pull origin master
 
 Then set the catkin build config for c++14
 ```
+cd ~/catkin_ws
 catkin config -DCMAKE_BUILD_TYPE=Release -G"Eclipse CDT4 - Unix Makefiles" -DCMAKE_CXX_COMPILER_ARG1=-std=c++11
 ```
 And build
 ```
+cd ~/catkin_ws
 catkin build gopigo_sim 
 source devel/setup.bash
 ```
