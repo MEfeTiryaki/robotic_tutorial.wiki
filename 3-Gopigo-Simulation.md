@@ -17,3 +17,11 @@ git reset --hard
 git pull origin master
 ```
 
+Later build the "gopigo_sim" using catkin build and source devel/setup.bash. Finally, you should be able to run the Gazebo simulation using
+
+```
+roslaunch gopigo_sim sim.launch
+```
+Have Fun!!!
+
+
