@@ -37,6 +37,11 @@ roslaunch gopigo_sim sim.launch
 ```
 If you are running gazebo first time it will take some minutes the Gazebo to download models from the internet. 
 
+You can run move_gopigo.py in another terminal end move your robot.
+```bash
+rosrun gopigo_control move_gopigo.py
+```
+ 
 Have Fun!!!
 
 
