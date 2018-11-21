@@ -1,0 +1,1 @@
+Thıs wiki contains installization and course materials for robotic_tutorial.
