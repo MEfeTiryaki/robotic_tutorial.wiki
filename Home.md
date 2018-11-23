@@ -1,4 +1,5 @@
-Robotik eğitseli wiki sayfasına hoş geldiniz!
+Hoş geldiniz!
+Welcome!
 
-Welcome to the robotic_tutorial wiki!
+[Türkçe](https://github.com/MEfeTiryaki/robotic_tutorial/wiki/1-T%C3%BCrk%C3%A7e) / [English](https://github.com/MEfeTiryaki/robotic_tutorial/wiki/2-English)
 
