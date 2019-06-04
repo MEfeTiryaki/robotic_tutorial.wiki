@@ -1,1 +1,0 @@
-Yazarlar : M.Efe Tiryaki ve Volkan Kumtepeli
